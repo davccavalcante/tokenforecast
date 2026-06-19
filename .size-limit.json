@@ -1,0 +1,62 @@
+[
+  {
+    "name": "@takk/tokenforecast (ESM core)",
+    "path": "dist/index.js",
+    "limit": "14 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/tokenforecast (CJS core)",
+    "path": "dist/index.cjs",
+    "limit": "14 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/tokenforecast/ingest",
+    "path": "dist/ingest/index.js",
+    "limit": "6 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/tokenforecast/features",
+    "path": "dist/features/index.js",
+    "limit": "6 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/tokenforecast/forecast",
+    "path": "dist/forecast/index.js",
+    "limit": "7 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/tokenforecast/attribution",
+    "path": "dist/attribution/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/tokenforecast/drift",
+    "path": "dist/drift/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/tokenforecast/scenario",
+    "path": "dist/scenario/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/tokenforecast/alkaline",
+    "path": "dist/alkaline/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "@takk/tokenforecast/edge (ESM)",
+    "path": "dist/edge/index.js",
+    "limit": "12 kB",
+    "brotli": true
+  }
+]

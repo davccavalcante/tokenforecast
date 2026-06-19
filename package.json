@@ -1,0 +1,232 @@
+{
+  "name": "@takk/tokenforecast",
+  "version": "1.0.0",
+  "description": "Token Forecast: predictive cost intelligence for Massive Intelligence (IM) agents and non-human entities (NHEs), the weather forecast for LLM spend. A zero-runtime-dependency, TypeScript-first engine that learns historical consumption patterns per provider, model, feature, and user, then forecasts future spend with prediction intervals before the bill arrives, not after. Statistical time-series forecasting (Holt-Winters exponential smoothing) with learned daily and weekly seasonality, robust anomaly scoring, per-feature attribution of cost change, Page-Hinkley drift detection that fires before impact, budget-breach prediction, and what-if scenario simulation over a bring-your-own price book. Honest and calibrated: no opaque model, every forecast ships a backtested error (MAPE and sMAPE) and an explicit uncertainty band. Works in Node, edge runtimes, and embedded targets, with an optional bridge to @takk/alkaline token meters and optional peers @takk/keymesh, @takk/modelchain, @takk/behavioralai, @takk/noeticos, @takk/racs, @takk/gaptime, @takk/krikos and @takk/mcpcustoms.",
+  "keywords": [
+    "cost-intelligence",
+    "llm-cost",
+    "token-cost",
+    "cost-forecasting",
+    "spend-prediction",
+    "forecasting",
+    "time-series",
+    "exponential-smoothing",
+    "holt-winters",
+    "prediction-intervals",
+    "seasonality",
+    "drift-detection",
+    "anomaly-detection",
+    "attribution",
+    "scenario-simulation",
+    "finops",
+    "ai-finops",
+    "observability",
+    "agents",
+    "edge",
+    "zero-dependency",
+    "typescript"
+  ],
+  "homepage": "https://github.com/davccavalcante/tokenforecast",
+  "bugs": {
+    "url": "https://github.com/davccavalcante/tokenforecast/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/tokenforecast.git"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "David C Cavalcante",
+    "email": "davcavalcante@proton.me",
+    "url": "https://takk.ag"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./ingest": {
+      "import": {
+        "types": "./dist/ingest/index.d.ts",
+        "default": "./dist/ingest/index.js"
+      },
+      "require": {
+        "types": "./dist/ingest/index.d.cts",
+        "default": "./dist/ingest/index.cjs"
+      }
+    },
+    "./features": {
+      "import": {
+        "types": "./dist/features/index.d.ts",
+        "default": "./dist/features/index.js"
+      },
+      "require": {
+        "types": "./dist/features/index.d.cts",
+        "default": "./dist/features/index.cjs"
+      }
+    },
+    "./forecast": {
+      "import": {
+        "types": "./dist/forecast/index.d.ts",
+        "default": "./dist/forecast/index.js"
+      },
+      "require": {
+        "types": "./dist/forecast/index.d.cts",
+        "default": "./dist/forecast/index.cjs"
+      }
+    },
+    "./attribution": {
+      "import": {
+        "types": "./dist/attribution/index.d.ts",
+        "default": "./dist/attribution/index.js"
+      },
+      "require": {
+        "types": "./dist/attribution/index.d.cts",
+        "default": "./dist/attribution/index.cjs"
+      }
+    },
+    "./drift": {
+      "import": {
+        "types": "./dist/drift/index.d.ts",
+        "default": "./dist/drift/index.js"
+      },
+      "require": {
+        "types": "./dist/drift/index.d.cts",
+        "default": "./dist/drift/index.cjs"
+      }
+    },
+    "./scenario": {
+      "import": {
+        "types": "./dist/scenario/index.d.ts",
+        "default": "./dist/scenario/index.js"
+      },
+      "require": {
+        "types": "./dist/scenario/index.d.cts",
+        "default": "./dist/scenario/index.cjs"
+      }
+    },
+    "./alkaline": {
+      "import": {
+        "types": "./dist/alkaline/index.d.ts",
+        "default": "./dist/alkaline/index.js"
+      },
+      "require": {
+        "types": "./dist/alkaline/index.d.cts",
+        "default": "./dist/alkaline/index.cjs"
+      }
+    },
+    "./edge": {
+      "import": {
+        "types": "./dist/edge/index.d.ts",
+        "worker": "./dist/edge/index.js",
+        "default": "./dist/edge/index.js"
+      },
+      "require": {
+        "types": "./dist/edge/index.d.cts",
+        "default": "./dist/edge/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "tokenforecast": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist coverage .tsbuildinfo",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tests",
+    "lint:fix": "biome check --write src tests",
+    "format": "biome format --write src tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "publint": "publint",
+    "attw": "attw --pack --ignore-rules=no-resolution",
+    "size": "size-limit",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "prepack": "pnpm run build",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run smoke:dist && pnpm run publint"
+  },
+  "peerDependencies": {
+    "@takk/alkaline": ">=1.0.0",
+    "@takk/behavioralai": ">=1.0.0",
+    "@takk/gaptime": ">=1.0.0",
+    "@takk/keymesh": ">=1.0.0",
+    "@takk/krikos": ">=1.0.0",
+    "@takk/mcpcustoms": ">=1.0.0",
+    "@takk/modelchain": ">=1.0.0",
+    "@takk/noeticos": ">=1.0.0",
+    "@takk/racs": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/alkaline": {
+      "optional": true
+    },
+    "@takk/behavioralai": {
+      "optional": true
+    },
+    "@takk/gaptime": {
+      "optional": true
+    },
+    "@takk/keymesh": {
+      "optional": true
+    },
+    "@takk/krikos": {
+      "optional": true
+    },
+    "@takk/mcpcustoms": {
+      "optional": true
+    },
+    "@takk/modelchain": {
+      "optional": true
+    },
+    "@takk/noeticos": {
+      "optional": true
+    },
+    "@takk/racs": {
+      "optional": true
+    }
+  },
+  "packageManager": "pnpm@10.34.1",
+  "sideEffects": false,
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.3",
+    "@biomejs/biome": "^2.5.0",
+    "@size-limit/preset-small-lib": "^12.1.0",
+    "@types/node": "^25.9.3",
+    "@vitest/coverage-v8": "^4.1.9",
+    "publint": "^0.3.21",
+    "size-limit": "^12.1.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}
